@@ -1,0 +1,523 @@
+[
+  {
+    "id": 1,
+    "title": "Cách web hoạt động",
+    "shortTitle": "Nền tảng web",
+    "summary": "Theo dõi một lần mở trang từ lúc nhập URL đến khi trình duyệt hiển thị nội dung. Mỗi chặng giải đáp một câu hỏi khác nhau về địa chỉ, kết nối hoặc dữ liệu.",
+    "concepts": [
+      {
+        "name": "URL, domain và hosting",
+        "explanation": "Trong https://example.org/bai-hoc?phan=1, example.org là tên miền, /bai-hoc là đường dẫn và phan=1 là tham số truy vấn. Hosting cung cấp nơi chạy dịch vụ hoặc lưu tệp mà URL trỏ tới. Phần sau dấu # dùng ở trình duyệt và không được gửi trong yêu cầu HTTP."
+      },
+      {
+        "name": "Client, DNS và TLS",
+        "explanation": "Trình duyệt đóng vai trò client. Khi cần tìm địa chỉ IP của tên miền, nó dùng kết quả DNS đã lưu hoặc nhờ bộ phân giải DNS. Với HTTPS, trình duyệt kiểm tra chứng chỉ TLS cho tên miền và thiết lập kết nối mã hóa trước khi trao đổi nội dung."
+      },
+      {
+        "name": "Request và response",
+        "explanation": "Client gửi phương thức, đường dẫn, header và đôi khi có body. Máy chủ xử lý yêu cầu, có thể đọc cơ sở dữ liệu rồi trả mã trạng thái, header và nội dung. Một trang thường cần nhiều trao đổi để lấy HTML, CSS, JavaScript, phông chữ hoặc JSON."
+      },
+      {
+        "name": "Cookie và cache",
+        "explanation": "Cookie phiên giúp máy chủ liên kết những yêu cầu liên tiếp với cùng một phiên. Cache giữ bản sao phản hồi theo chỉ dẫn Cache-Control. Khi cần xác thực lại bản sao có ETag, trình duyệt có thể gửi If-None-Match và nhận 304 để dùng lại nội dung cũ."
+      },
+      {
+        "name": "Từ HTML đến điểm ảnh",
+        "explanation": "Trình duyệt phân tích HTML thành DOM, đọc CSS để tính kiểu, xác định kích thước và vị trí rồi vẽ. JavaScript có thể xử lý sự kiện, lấy thêm dữ liệu và cập nhật một phần DOM sau lần hiển thị đầu."
+      }
+    ],
+    "exercise": "Mở Network trong công cụ nhà phát triển trước khi tải lại trang. Chọn yêu cầu loại Document, ghi phương thức, mã trạng thái và Content-Type. Tìm một yêu cầu CSS hoặc JavaScript đi cùng rồi giải thích trình duyệt dùng hai phản hồi đó vào việc gì.",
+    "question": "Trình duyệt gửi If-None-Match cho một tệp đã lưu và nhận 304. Nó sẽ lấy nội dung tệp từ đâu?",
+    "options": [
+      "Từ phần body mới của phản hồi 304",
+      "Từ bản sao tương ứng trong cache",
+      "Từ bản ghi DNS của tên miền"
+    ],
+    "answer": 1,
+    "rationale": "304 cho biết bản sao đã lưu còn hợp lệ theo điều kiện xác thực. Phản hồi này không cần mang lại nội dung tệp.",
+    "sources": [
+      {
+        "label": "MDN · Cách web hoạt động",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+      },
+      {
+        "label": "MDN · HTTP caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Frontend và tương tác",
+    "shortTitle": "Frontend",
+    "summary": "Xây một màn hình tìm bài học có nhãn rõ ràng, phản hồi khi nhập và sử dụng được cả trên điện thoại lẫn bằng bàn phím.",
+    "concepts": [
+      {
+        "name": "HTML có ngữ nghĩa",
+        "explanation": "Dùng main cho nội dung chính, nav cho điều hướng, a cho liên kết và button cho hành động. Một label liên kết với ô tìm kiếm cho người dùng biết cần nhập gì. Ảnh truyền tải thông tin cần văn bản thay thế có cùng mục đích."
+      },
+      {
+        "name": "CSS và bố cục thích ứng",
+        "explanation": "Selector chọn phần tử để áp dụng kiểu. Box model tính vùng nội dung, padding, border và margin. Flexbox phù hợp với dãy nút một chiều, Grid với lưới thẻ nhiều hàng và cột. Cho phép lưới co lại và tôn trọng prefers-reduced-motion khi thêm chuyển động."
+      },
+      {
+        "name": "JavaScript, DOM và bất đồng bộ",
+        "explanation": "Biến lưu chuỗi tìm kiếm, mảng chứa các object bài học và hàm lọc trả danh sách khớp. Trình xử lý sự kiện input cập nhật DOM. Khi dùng fetch, cần xử lý cả kết nối thất bại lẫn phản hồi HTTP báo lỗi như 404."
+      },
+      {
+        "name": "TypeScript và thư viện giao diện",
+        "explanation": "Kiểu Lesson quy định dạng của id, tiêu đề và mảng khái niệm. TypeScript phát hiện nhiều lỗi khi biên dịch, còn dữ liệu JSON nhận qua mạng vẫn cần kiểm tra lúc chạy. React, Vue và Angular đều có cách tổ chức màn hình thành các thành phần tái sử dụng."
+      },
+      {
+        "name": "State và routing",
+        "explanation": "State lưu dữ liệu thay đổi như từ khóa, bài đang mở hay kết quả chấm. Routing liên kết bài học với URL để có thể tải lại, chia sẻ liên kết và dùng nút Quay lại. Nếu lưu cùng một dữ liệu ở cả URL lẫn state, cần quy định nguồn giá trị chính."
+      },
+      {
+        "name": "Khả năng truy cập và tốc độ",
+        "explanation": "Kiểm tra phím Tab, Enter, thứ tự focus và tên đọc được của từng nút. Khai báo kích thước ảnh để hạn chế dịch chuyển bố cục, tải ảnh nằm ngoài màn hình khi cần và trì hoãn mã chưa cần cho lần hiển thị đầu."
+      }
+    ],
+    "exercise": "Thiết kế một danh sách ba bài bằng HTML và thêm ô lọc theo tiêu đề. Dùng Tab để đến ô nhập, gõ một từ không khớp rồi xóa từ đó. Kết quả cần có thông báo danh sách trống và khôi phục đủ ba bài khi xóa.",
+    "question": "Bạn cần tạo một điều khiển mở bài học có địa chỉ riêng và cho phép mở trong tab mới. Chọn phần tử nào?",
+    "options": [
+      "button có sự kiện click",
+      "div có màu giống liên kết",
+      "a với thuộc tính href"
+    ],
+    "answer": 2,
+    "rationale": "Liên kết có href cung cấp địa chỉ cho điều hướng, menu ngữ cảnh và thao tác bàn phím của trình duyệt.",
+    "sources": [
+      {
+        "label": "MDN · Học phát triển web",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      },
+      {
+        "label": "TypeScript · Handbook",
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Backend và nghiệp vụ",
+    "shortTitle": "Backend",
+    "summary": "Thiết kế luồng máy chủ cho thao tác ghi tiến độ học, từ lúc nhận yêu cầu đến lúc trả kết quả. Máy chủ quyết định ai được ghi và dữ liệu nào hợp lệ.",
+    "concepts": [
+      {
+        "name": "Route, middleware, controller và service",
+        "explanation": "Route ghép phương thức và đường dẫn với tác vụ. Middleware có thể gắn mã yêu cầu và đọc phiên. Controller đọc dữ liệu đầu vào và tạo phản hồi. Service thực hiện nghiệp vụ, chẳng hạn chỉ đánh dấu một bài thuộc danh mục hiện hành."
+      },
+      {
+        "name": "Kiểm tra dữ liệu, quyền và lỗi",
+        "explanation": "Kiểm tra kiểu, độ dài và phạm vi trước khi ghi. Với tài khoản đăng ký hoặc đăng nhập, lấy người dùng từ phiên đã xác thực, sau đó kiểm tra quyền trên bản ghi. Log mã yêu cầu và loại lỗi để truy vết, còn thông báo cho người học nên hướng dẫn cách khắc phục."
+      },
+      {
+        "name": "Tải lên, lưu và phục vụ tệp",
+        "explanation": "Đặt giới hạn kích thước, kiểm tra định dạng thực tế và sinh tên lưu trữ trên máy chủ. Gắn tệp với chủ sở hữu. Khi tải tệp riêng tư về, máy chủ phải kiểm tra người yêu cầu có quyền đọc."
+      },
+      {
+        "name": "Phân trang, lọc và tìm kiếm",
+        "explanation": "Áp dụng bộ lọc trước phân trang và dùng thứ tự ổn định, chẳng hạn sắp theo ngày rồi theo id. Giới hạn số mục mỗi lần. Khi có nhiều bản ghi mới được thêm, cursor theo thứ tự sắp xếp giúp tránh bỏ sót hoặc lặp kết quả."
+      },
+      {
+        "name": "Tác vụ nền và cấu hình",
+        "explanation": "Sau khi lưu tiến độ, có thể xếp việc gửi email tổng kết vào hàng đợi. Worker đọc việc, ghi kết quả và xử lý lần thử lại. Lịch chạy cần xác định múi giờ. Nạp khóa dịch vụ và cấu hình môi trường từ nơi lưu bí mật của máy chủ."
+      }
+    ],
+    "exercise": "Vẽ luồng ghi tiến độ cho bài số 3. Ghi ai kiểm tra phiên, ai xác nhận bài tồn tại và ai ghi dữ liệu. Lập ba hàng kết quả mong đợi cho người dùng hợp lệ, yêu cầu thiếu phiên và yêu cầu trỏ tới bài không tồn tại.",
+    "question": "Máy chủ cần xác định chủ sở hữu của một bản ghi tiến độ mới. Nguồn nào phù hợp?",
+    "options": [
+      "Danh tính do máy chủ xác minh từ phiên",
+      "Tên hiển thị gửi trong biểu mẫu",
+      "Tham số owner trên URL do người dùng nhập"
+    ],
+    "answer": 0,
+    "rationale": "Phiên đã xác minh gắn yêu cầu với một danh tính. Các trường do client gửi có thể bị thay đổi và phải được kiểm tra theo quyền của danh tính đó.",
+    "sources": [
+      {
+        "label": "MDN · Lập trình phía máy chủ",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+      },
+      {
+        "label": "The Twelve-Factor App · Config",
+        "url": "https://12factor.net/config"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Cơ sở dữ liệu và lưu trữ",
+    "shortTitle": "Cơ sở dữ liệu",
+    "summary": "Chọn cách biểu diễn người học, bài học và tiến độ sao cho truy vấn được nhanh và kết quả vẫn đúng khi hai thao tác xảy ra gần nhau.",
+    "concepts": [
+      {
+        "name": "SQL, khóa và JOIN",
+        "explanation": "Có thể dùng ba bảng users, lessons và progress. PRIMARY KEY xác định duy nhất một hàng. Hai FOREIGN KEY trong progress tham chiếu người dùng và bài học. SELECT kết hợp JOIN lấy tiêu đề bài cùng trạng thái hoàn thành của từng người."
+      },
+      {
+        "name": "Ràng buộc, index và transaction",
+        "explanation": "UNIQUE(user_id, lesson_id) ngăn trùng tiến độ. Một index phù hợp giúp giảm số hàng phải đọc khi lọc theo người học. Transaction gom các thay đổi liên quan để chúng cùng hoàn tất hoặc cùng được hủy khi gặp lỗi."
+      },
+      {
+        "name": "NoSQL và mô hình truy cập",
+        "explanation": "Document lưu nhóm trường thường được đọc cùng nhau, key-value truy xuất theo khóa và graph thể hiện quan hệ nhiều bước. Chọn mô hình theo câu hỏi cần trả lời, tần suất cập nhật và yêu cầu nhất quán giữa các bản sao."
+      },
+      {
+        "name": "Cache và dữ liệu cũ",
+        "explanation": "Danh mục ít thay đổi có thể được lưu theo khóa với thời gian hết hạn. Khi sửa tiêu đề, xóa hoặc cập nhật khóa tương ứng. Trong khoảng trước khi cache hết hạn, người đọc vẫn có thể thấy nội dung cũ nếu ứng dụng chưa làm mới."
+      },
+      {
+        "name": "Migration, sao lưu và ORM",
+        "explanation": "Migration ghi lại từng thay đổi lược đồ để các môi trường theo cùng phiên bản. Thử khôi phục bản sao vào cơ sở dữ liệu riêng rồi kiểm tra ràng buộc và số bản ghi. ORM tạo truy vấn từ mô hình đối tượng; xem SQL sinh ra và kế hoạch truy vấn để tìm đoạn chậm."
+      }
+    ],
+    "exercise": "Trên giấy hoặc SQLite, tạo bảng progress có hai cột user_id và lesson_id với khóa duy nhất kết hợp. Thử thêm hai lần cặp (7, 4) rồi thêm (8, 4). Dự đoán hàng nào được lưu và đối chiếu với mục tiêu mỗi người có một tiến độ cho mỗi bài.",
+    "question": "Mỗi học viên được có tối đa một hàng tiến độ cho từng bài. Cần đặt ràng buộc nào?",
+    "options": [
+      "UNIQUE(lesson_id)",
+      "UNIQUE(user_id, lesson_id)",
+      "UNIQUE(user_id)"
+    ],
+    "answer": 1,
+    "rationale": "Cặp khóa xác định quan hệ giữa một người và một bài. Ràng buộc trên riêng một cột sẽ chặn cả những hàng hợp lệ.",
+    "sources": [
+      {
+        "label": "SQLite · Ràng buộc bảng",
+        "url": "https://www.sqlite.org/lang_createtable.html"
+      },
+      {
+        "label": "PostgreSQL · Hướng dẫn SQL",
+        "url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "API và giao tiếp HTTP",
+    "shortTitle": "API",
+    "summary": "Mô tả hợp đồng giữa trình duyệt và máy chủ để hai bên hiểu cùng một thao tác, kiểu dữ liệu và cách báo lỗi.",
+    "concepts": [
+      {
+        "name": "Tài nguyên và phương thức REST",
+        "explanation": "Với bộ ghi chú học tập, GET /api/notes đọc danh sách và POST /api/notes tạo ghi chú. GET, PATCH và DELETE trên /api/notes/42 lần lượt đọc, sửa một phần và xóa ghi chú số 42. Đường dẫn cùng phương thức xác định thao tác."
+      },
+      {
+        "name": "Header, JSON và mã trạng thái",
+        "explanation": "Content-Type mô tả dạng dữ liệu gửi, Accept mô tả dạng client muốn nhận. Một lần tạo thành công thường có 201 và có thể kèm Location. 200 trả kết quả, 204 không có body, 400 báo yêu cầu sai và 404 cho biết tài nguyên không tìm thấy."
+      },
+      {
+        "name": "Xác thực và hạn mức",
+        "explanation": "API riêng tư kiểm tra phiên hoặc token rồi xét quyền cho tài nguyên cụ thể. Khi vượt hạn mức, máy chủ có thể trả 429 và chỉ dẫn Retry-After. Client cần tôn trọng khoảng chờ và tránh tự động lặp thao tác tạo gây trùng dữ liệu."
+      },
+      {
+        "name": "Tài liệu và dữ liệu thời gian thực",
+        "explanation": "Hợp đồng API mô tả trường bắt buộc, kiểu, cách phân trang và ví dụ cho các trường hợp lỗi. Server-Sent Events truyền sự kiện theo một chiều từ máy chủ, phù hợp cho tiến độ công việc. WebSocket duy trì kênh hai chiều cho trao đổi liên tục."
+      }
+    ],
+    "exercise": "Viết hợp đồng cho thao tác sửa tiêu đề của ghi chú 42. Ghi phương thức, URL, Content-Type, body JSON mẫu và hai phản hồi cho tên hợp lệ hoặc tên rỗng. Xác định frontend phải đọc trường nào khi hiển thị lỗi.",
+    "question": "Máy chủ đã tạo một ghi chú mới. Phản hồi nào mô tả rõ nhất kết quả theo HTTP?",
+    "options": [
+      "204 kèm body chứa toàn bộ ghi chú",
+      "304 kèm URL mới trong JSON",
+      "201 kèm Location trỏ tới ghi chú vừa tạo"
+    ],
+    "answer": 2,
+    "rationale": "201 biểu thị tài nguyên đã được tạo. Header Location có thể cho client biết địa chỉ của tài nguyên mới.",
+    "sources": [
+      {
+        "label": "MDN · HTTP reference",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference"
+      },
+      {
+        "label": "OpenAPI Initiative · Đặc tả API",
+        "url": "https://spec.openapis.org/oas/latest.html"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Bảo mật ứng dụng",
+    "shortTitle": "Bảo mật",
+    "summary": "Theo dấu một thao tác ghi dữ liệu cá nhân để xác định nơi kiểm tra danh tính, quyền sở hữu, tính hợp lệ và bảo mật của đường truyền.",
+    "concepts": [
+      {
+        "name": "Xác thực và phân quyền",
+        "explanation": "Xác thực xác định người đang gửi yêu cầu. Phân quyền quyết định người đó được đọc, sửa hoặc xóa tài nguyên nào. Kiểm tra cả hai ở backend cho từng thao tác với dữ liệu riêng tư. Giao diện có thể ẩn nút để người dùng dễ hiểu quyền của mình."
+      },
+      {
+        "name": "Mật khẩu, session và token",
+        "explanation": "Băm mật khẩu bằng thuật toán chuyên dụng như Argon2id cùng salt riêng. Sau đăng nhập, máy chủ có thể cấp mã phiên ngẫu nhiên. Cookie phiên nên có Secure, HttpOnly và SameSite phù hợp. Xoay mã phiên khi đăng nhập và vô hiệu hóa nó khi đăng xuất."
+      },
+      {
+        "name": "SQL injection và XSS",
+        "explanation": "Dùng câu SQL tham số hóa để truyền giá trị của người dùng. Trong giao diện, đặt văn bản do người dùng nhập bằng textContent hoặc cơ chế escape mặc định của framework. Nếu chấp nhận HTML phong phú, cần bộ lọc theo danh sách cho phép phù hợp với ngữ cảnh."
+      },
+      {
+        "name": "CSRF, HTTPS và CORS",
+        "explanation": "Khi trình duyệt tự gửi cookie, yêu cầu thay đổi dữ liệu cần cơ chế chống CSRF phù hợp như token hoặc kiểm tra Origin. HTTPS bảo vệ dữ liệu khi truyền. CORS kiểm soát khi nào mã ở origin khác được đọc phản hồi, còn backend vẫn phải kiểm tra quyền."
+      },
+      {
+        "name": "Bí mật và dữ liệu đầu vào",
+        "explanation": "Giữ khóa ký và mật khẩu dịch vụ ở máy chủ. Kiểm tra kích thước, kiểu và phạm vi dữ liệu trước khi xử lý. Với tệp đính kèm, kiểm tra nội dung thực, cấp tên lưu trữ mới, lưu ngoài vùng chạy mã và xác minh quyền khi phục vụ tệp."
+      }
+    ],
+    "exercise": "Rà soát thiết kế của một biểu mẫu ghi chú cá nhân. Đánh dấu vị trí kiểm tra phiên, quyền sửa ghi chú, độ dài nội dung và cách hiển thị văn bản sau khi lưu. Mỗi kiểm tra cần nêu rõ thực hiện ở trình duyệt hay máy chủ.",
+    "question": "Người học đã đăng nhập muốn sửa một ghi chú. Máy chủ còn cần kiểm tra điều gì?",
+    "options": [
+      "Người đó có quyền sửa chính ghi chú được yêu cầu",
+      "Màn hình trước đã hiển thị nút Sửa",
+      "Trình duyệt đang bật JavaScript"
+    ],
+    "answer": 0,
+    "rationale": "Đăng nhập xác định danh tính. Máy chủ vẫn cần so quyền của danh tính đó với ghi chú được chỉ định trước khi cập nhật.",
+    "sources": [
+      {
+        "label": "OWASP · Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      },
+      {
+        "label": "OWASP · Password Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Git và tổ chức công việc",
+    "shortTitle": "Git",
+    "summary": "Theo dõi một thay đổi từ máy cá nhân đến khi được đồng đội xem lại và đưa vào nhánh chung.",
+    "concepts": [
+      {
+        "name": "Working tree, staging và commit",
+        "explanation": "git init tạo kho mới. git status liệt kê tệp đã đổi, git diff cho xem nội dung thay đổi và git add chọn phần sẽ ghi. Kiểm tra git diff --staged trước git commit để mỗi commit ghi lại một thay đổi có mục đích rõ ràng."
+      },
+      {
+        "name": "Branch, remote và đồng bộ",
+        "explanation": "git switch -c feature/search tạo nhánh cho tính năng tìm kiếm. Remote là kho dùng chung. git fetch tải thông tin mới để so sánh, git pull kết hợp thay đổi từ xa theo cấu hình, git push đưa commit của nhánh lên remote."
+      },
+      {
+        "name": "Merge và giải quyết conflict",
+        "explanation": "Merge kết hợp hai nhánh có chung lịch sử. Khi hai thay đổi chồng lên cùng vùng, Git có thể yêu cầu người thực hiện chọn nội dung cuối. Đọc cả hai ý định, sửa trên tệp, chạy kiểm tra, dùng git add rồi hoàn tất merge."
+      },
+      {
+        "name": "Pull request và code review",
+        "explanation": "Pull request trình bày vấn đề, thay đổi và cách người khác kiểm chứng. Người review xem diff, kiểm tra trường hợp biên và chất lượng thiết kế. Các lệnh kiểm tra tái lập được giúp đồng đội xác nhận trước khi nhập vào nhánh chung."
+      },
+      {
+        "name": "Terminal, package và định dạng",
+        "explanation": "Terminal cho phép lặp lại quy trình bằng lệnh. Khai báo phụ thuộc trong manifest, lưu phiên bản giải quyết trong lockfile rồi dùng trình quản lý package tương ứng. Thống nhất công cụ định dạng để diff tập trung vào thay đổi hành vi."
+      }
+    ],
+    "exercise": "Trong một thư mục thử nghiệm, khởi tạo kho và commit một README. Tạo nhánh feature/search, sửa một dòng, xem git diff rồi thêm vào staging. Dùng git diff --staged để viết mô tả commit dựa trên đúng nội dung sẽ lưu.",
+    "question": "Bạn thêm một tệp vào staging rồi tiếp tục sửa tệp đó. Lệnh nào hiển thị chính xác phần đã chọn cho commit kế tiếp?",
+    "options": [
+      "git remote -v",
+      "git diff --staged",
+      "git branch --list"
+    ],
+    "answer": 1,
+    "rationale": "git diff --staged so nội dung trong staging với commit hiện tại. Những sửa đổi sau lần git add gần nhất vẫn ở working tree.",
+    "sources": [
+      {
+        "label": "Pro Git · Sách chính thức",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "label": "Git · git-diff",
+        "url": "https://git-scm.com/docs/git-diff"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Kiểm thử và sửa lỗi",
+    "shortTitle": "Kiểm thử",
+    "summary": "Kiểm tra cùng một hành vi ở ba mức. Khi người học bấm lưu, quy tắc tính điểm, đường ghi dữ liệu và phản hồi trên màn hình đều cần có bằng chứng riêng.",
+    "concepts": [
+      {
+        "name": "Unit test",
+        "explanation": "Tách một quy tắc có đầu vào và đầu ra rõ ràng, chẳng hạn tính số bài đã hoàn thành từ danh sách id. Kiểm tra danh sách rỗng, một id hợp lệ và id xuất hiện lặp. Các kiểm tra này chạy được độc lập với cơ sở dữ liệu."
+      },
+      {
+        "name": "Integration test",
+        "explanation": "Gửi yêu cầu đến API với cơ sở dữ liệu thử nghiệm. Đọc lại bản ghi sau khi ghi, kiểm tra cả mã HTTP và trạng thái lưu trữ. Dữ liệu thử nghiệm nên tách biệt giữa các lần chạy để kết quả có thể lặp lại."
+      },
+      {
+        "name": "End-to-end test",
+        "explanation": "Chạy qua trình duyệt như người học thực tế. Mở bài, chọn đáp án, gửi, xem phản hồi, tải lại và kiểm tra dữ liệu dự kiến còn lưu. Kiểm tra thêm hành vi khi yêu cầu thất bại để người dùng có thể thử lại."
+      },
+      {
+        "name": "Debugging và bằng chứng",
+        "explanation": "Ghi các bước tái hiện, kỳ vọng và kết quả thực tế. Trong DevTools, xem Network để nhận diện yêu cầu lỗi rồi đặt breakpoint tại nơi cập nhật trạng thái. Đối chiếu mã yêu cầu với log máy chủ. Sau khi sửa, bổ sung ca kiểm thử bảo vệ đúng lỗi đó."
+      },
+      {
+        "name": "Luồng mua hàng trong chat gốc",
+        "explanation": "Kiểm tra giỏ còn hàng, hết hàng và giao dịch thanh toán thất bại. Tạo đơn chỉ chứng minh đơn đã được ghi. Chỉ chuyển trạng thái sang đã thanh toán khi hệ thống nhận xác nhận hợp lệ từ quy trình thanh toán."
+      }
+    ],
+    "exercise": "Viết ba ca kiểm thử cho thao tác đánh dấu đã học. Ca đơn vị đếm danh sách id trùng, ca tích hợp thử ghi cùng bài hai lần, ca trình duyệt tải lại trang sau khi lưu. Ghi rõ đầu vào, bước thực hiện và kết quả có thể quan sát.",
+    "question": "Ca nào kiểm tra tích hợp giữa API và cơ sở dữ liệu?",
+    "options": [
+      "Gọi hàm đếm bài hoàn thành với mảng rỗng",
+      "Kiểm tra một nút có màu đúng trong bản thiết kế",
+      "Gửi yêu cầu ghi tiến độ rồi đọc bản ghi từ cơ sở dữ liệu thử nghiệm"
+    ],
+    "answer": 2,
+    "rationale": "Ca này quan sát hai thành phần làm việc cùng nhau. Nó phát hiện cả lỗi ánh xạ trường và lỗi câu truy vấn mà một hàm tính riêng lẻ không thấy được.",
+    "sources": [
+      {
+        "label": "Node.js · Test runner",
+        "url": "https://nodejs.org/api/test.html"
+      },
+      {
+        "label": "Playwright · Viết kiểm thử trình duyệt",
+        "url": "https://playwright.dev/docs/writing-tests"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Triển khai và vận hành",
+    "shortTitle": "Vận hành",
+    "summary": "Đưa một phiên bản đã kiểm tra lên môi trường phục vụ, quan sát sau phát hành và chuẩn bị đường khôi phục khi có sự cố.",
+    "concepts": [
+      {
+        "name": "Build và môi trường",
+        "explanation": "Build chuyển mã nguồn thành tệp có thể triển khai. Gắn mã commit với artifact để tra ngược phiên bản. Các môi trường phát triển, thử nghiệm và vận hành dùng cấu hình thích hợp; giữ bí mật ngoài artifact và kiểm tra cấu hình bắt buộc khi khởi động."
+      },
+      {
+        "name": "Domain, DNS, HTTPS và reverse proxy",
+        "explanation": "DNS đưa tên miền về địa chỉ hoặc dịch vụ đích. Nền tảng hosting hoặc reverse proxy có thể kết thúc TLS, chuyển yêu cầu đến ứng dụng và phục vụ tệp tĩnh. Kiểm tra tên miền trên chứng chỉ, đường dẫn gốc và một đường dẫn truy cập trực tiếp sau triển khai."
+      },
+      {
+        "name": "Docker và CI/CD",
+        "explanation": "Dockerfile mô tả cách đóng gói tiến trình với những phụ thuộc cần thiết. Một pipeline CI có thể cài theo lockfile, chạy test rồi build. Bước phát hành CD dùng artifact đã qua kiểm tra, ghi phiên bản và thực hiện phép thử ngắn sau triển khai."
+      },
+      {
+        "name": "Log, metric và cảnh báo",
+        "explanation": "Log ghi chi tiết từng sự kiện với mã yêu cầu. Metric gộp số liệu như tỷ lệ phản hồi 5xx, số yêu cầu mỗi phút và độ trễ p95. Đặt cảnh báo với ngưỡng, khoảng thời gian và người xử lý. Khi điều tra, liên hệ thời điểm bất thường với lần phát hành gần nhất."
+      },
+      {
+        "name": "Sao lưu, khôi phục và rollback",
+        "explanation": "Sao lưu bảo vệ dữ liệu; kiểm tra bằng diễn tập khôi phục vào môi trường riêng. Rollback mã ứng dụng cần phiên bản trước còn tương thích với lược đồ dữ liệu. Với migration đổi cấu trúc, có thể thêm cột trước, chuyển dần ứng dụng rồi mới dọn cột cũ."
+      }
+    ],
+    "exercise": "Lập phiếu phát hành gồm mã phiên bản, lệnh build, hai kiểm tra sau phát hành và cách quay lại bản trước. Nếu thay đổi có thêm cột dữ liệu, giải thích phiên bản cũ còn chạy được trong trường hợp nào.",
+    "question": "Sau khi phát hành có migration, trước khi quay lại mã của phiên bản cũ bạn cần kiểm tra gì?",
+    "options": [
+      "Mã cũ có đọc và ghi được trên lược đồ dữ liệu hiện tại",
+      "Màu biểu tượng trong trình duyệt có thay đổi",
+      "Tên commit có đủ ngắn để hiển thị"
+    ],
+    "answer": 0,
+    "rationale": "Quay lại artifact cũ thường giữ nguyên cơ sở dữ liệu hiện tại. Nếu lược đồ đã đổi, mã cũ có thể tiếp tục gây lỗi khi đọc hoặc ghi.",
+    "sources": [
+      {
+        "label": "Docker · Tổng quan Dockerfile",
+        "url": "https://docs.docker.com/build/concepts/dockerfile/"
+      },
+      {
+        "label": "OpenTelemetry · Tín hiệu quan sát",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Thiết kế và chất lượng sản phẩm",
+    "shortTitle": "Thiết kế sản phẩm",
+    "summary": "Đánh giá trải nghiệm bằng tác vụ cụ thể của người dùng, từ lúc tìm thấy bài đến khi biết kết quả đã được ghi.",
+    "concepts": [
+      {
+        "name": "Bố cục và typography",
+        "explanation": "Nhóm nhãn với trường nhập, để khoảng cách lớn hơn giữa các nhóm nhiệm vụ. Dùng kích thước và độ đậm để phân cấp tiêu đề với nội dung. Màu trạng thái cần có chữ hoặc biểu tượng đi kèm để người dùng hiểu ngay cả khi khó phân biệt màu."
+      },
+      {
+        "name": "Responsive và accessibility",
+        "explanation": "Bố cục cần hoạt động khi màn hình hẹp, chữ phóng to và người dùng chỉ dùng bàn phím. Giữ focus nhìn thấy, thứ tự tab hợp lý, vùng bấm dễ thao tác và tên truy cập mô tả đúng hành động. Kiểm tra trên màn hình thực hoặc chế độ thiết bị."
+      },
+      {
+        "name": "Trạng thái tải, trống, lỗi và thành công",
+        "explanation": "Khi đang tải, báo tác vụ nào đang diễn ra. Khi truy vấn không có kết quả, chỉ cách đổi bộ lọc. Khi lỗi, giữ dữ liệu vừa nhập và cung cấp cách thử lại. Chỉ báo thành công sau khi thao tác cần thiết thực sự hoàn tất."
+      },
+      {
+        "name": "Biểu mẫu và thông báo lỗi",
+        "explanation": "Đặt label hiển thị thường xuyên, mô tả định dạng trước khi người dùng nhập. Khi sai, gắn thông báo cụ thể với trường liên quan, chẳng hạn yêu cầu tiêu đề dài từ 1 đến 80 ký tự. Đưa focus đến trường lỗi đầu tiên khi phù hợp."
+      },
+      {
+        "name": "SEO và tốc độ",
+        "explanation": "Nội dung cần được tìm thấy nên có URL ổn định, tiêu đề trang, mô tả và hệ thống heading rõ ràng. Với trang công khai, bảo đảm công cụ tìm kiếm có thể truy cập. Đo tải trang, độ ổn định bố cục và độ trễ tương tác trước khi quyết định tối ưu phần nào."
+      }
+    ],
+    "exercise": "Phác bốn trạng thái của một màn hình tìm bài với cùng một từ khóa. Viết nguyên văn thông báo lúc tải, khi rỗng, khi lỗi mạng và khi thành công. Thu nhỏ màn hình và đọc theo thứ tự tab để kiểm tra người dùng còn thực hiện được bước tiếp theo.",
+    "question": "Khi người dùng gửi biểu mẫu và mất mạng, phản hồi nào giúp họ tiếp tục công việc?",
+    "options": [
+      "Xóa các trường để bắt đầu phiên mới",
+      "Giữ nội dung, báo chưa lưu được và cho phép thử lại",
+      "Hiển thị đã lưu rồi tự đóng biểu mẫu"
+    ],
+    "answer": 1,
+    "rationale": "Giữ dữ liệu tránh việc nhập lại. Thông báo đúng trạng thái của thao tác và nút thử lại cho người dùng một bước khôi phục cụ thể.",
+    "sources": [
+      {
+        "label": "W3C WAI · Forms tutorial",
+        "url": "https://www.w3.org/WAI/tutorials/forms/"
+      },
+      {
+        "label": "web.dev · Web Vitals",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Kiến trúc và kiến thức nâng cao",
+    "shortTitle": "Kiến trúc nâng cao",
+    "summary": "Quyết định phần nào chạy ở đâu và dữ liệu đi qua những bước nào khi ứng dụng tăng lượng truy cập hoặc phải xử lý công việc lâu.",
+    "concepts": [
+      {
+        "name": "CSR, SSR và trang tĩnh",
+        "explanation": "Với CSR, JavaScript tạo nội dung chính tại client. SSR tạo HTML khi máy chủ nhận yêu cầu; trang tĩnh tạo HTML trước lúc phục vụ. Có thể kết hợp trang bài học dựng sẵn với thành phần theo dõi tiến độ tải sau khi nhận diện người học."
+      },
+      {
+        "name": "Module và microservices",
+        "explanation": "Chia mã theo trách nhiệm như danh mục, tiến độ và tài khoản để dễ kiểm thử. Một ứng dụng đơn khối vẫn tổ chức module rõ ràng. Tách thành microservices khi nhu cầu triển khai, mở rộng hoặc quyền sở hữu độc lập đủ bù chi phí giao tiếp và vận hành."
+      },
+      {
+        "name": "Cache, CDN và cân bằng tải",
+        "explanation": "CDN giữ tệp gần người dùng, đặc biệt hiệu quả với tệp có tên chứa phiên bản. Bộ cân bằng tải phân phối yêu cầu giữa các instance khỏe mạnh. Nếu tiến độ cá nhân nằm trong bộ nhớ của một instance, yêu cầu kế tiếp tới instance khác có thể đọc kết quả khác."
+      },
+      {
+        "name": "Queue và kiến trúc hướng sự kiện",
+        "explanation": "Một sự kiện hoàn thành bài có thể kích hoạt tác vụ tổng hợp báo cáo. Queue tách thời điểm gửi khỏi thời điểm thực thi. Worker xác nhận việc sau khi xử lý thành công. Dùng id sự kiện hoặc khóa duy nhất để xử lý an toàn khi cùng thông điệp được giao lần nữa."
+      },
+      {
+        "name": "Đồng thời, transaction và nhất quán",
+        "explanation": "Hai tab có thể gửi yêu cầu hoàn thành cùng bài một lúc. Ràng buộc duy nhất hoặc thao tác ghi nguyên tử bảo vệ quy tắc ngay tại lớp lưu trữ. Khi cập nhật nhiều bảng liên quan, transaction giúp tránh trạng thái chỉ hoàn thành một phần."
+      },
+      {
+        "name": "Mở rộng và chịu lỗi",
+        "explanation": "Hệ thống phân tán có độ trễ mạng và lỗi từng phần. Đặt timeout, giới hạn số lần thử lại và dùng khoảng chờ tăng dần cho tác vụ phù hợp. Theo dõi độ dài hàng đợi và tuổi của việc cũ nhất để biết worker có theo kịp lưu lượng hay không."
+      }
+    ],
+    "exercise": "Vẽ luồng hoàn thành một bài từ hai tab cùng lúc. Thêm bước phát sự kiện và tác vụ gửi thông báo. Chỉ ra khóa ngăn hai bản ghi tiến độ, thời điểm worker xác nhận việc và cách phát hiện một thông báo đã xử lý.",
+    "question": "Worker có thể nhận lại cùng một sự kiện sau khi đã ghi kết quả. Cách nào giữ kết quả đúng?",
+    "options": [
+      "Tăng số worker cho cùng sự kiện",
+      "Giảm khoảng chờ giữa các lần giao",
+      "Nhận diện id sự kiện và ghi kết quả theo cách lặp lại vẫn an toàn"
+    ],
+    "answer": 2,
+    "rationale": "Thông điệp có thể được giao lại khi bước xác nhận bị gián đoạn. Gắn id sự kiện với kết quả và kiểm tra nguyên tử khi ghi sẽ tránh nhân đôi tác dụng.",
+    "sources": [
+      {
+        "label": "web.dev · Rendering on the web",
+        "url": "https://web.dev/articles/rendering-on-the-web"
+      },
+      {
+        "label": "Microsoft Learn · Competing Consumers",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers"
+      }
+    ]
+  }
+]

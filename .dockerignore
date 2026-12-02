@@ -1,0 +1,8 @@
+.git
+node_modules
+dist
+.state*
+backups
+.sites-runtime
+.env*
+*.tgz
