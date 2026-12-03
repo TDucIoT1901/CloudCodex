@@ -43,4 +43,15 @@ Có thể dùng `git worktree add ../atlas-truoc <commit-da-kiem-tra>` để d�
 
 ## Phạm vi vận hành
 
-Bản Sites là ứng dụng riêng tư với danh tính do nền tảng xác thực. Máy chủ local mặc định lắng nghe trên loopback và dùng phiên theo trình duyệt cho việc học trên máy. Khai báo Docker, queue, email và dịch vụ phân tán chỉ xuất hiện như nội dung học nếu không được ghi là tính năng đã triển khai trong bảng đối chiếu.
+Bản Sites là ứng dụng riêng tư với danh tính do nền tảng xác thực. Máy chủ local mặc định lắng nghe trên loopback và dùng phiên theo trình duyệt cho việc học trên máy. Queue, email và dịch vụ phân tán chỉ xuất hiện như nội dung học nếu không được ghi là tính năng đã triển khai trong bảng đối chiếu.
+
+## Chạy bằng Docker
+
+Dockerfile có hai giai đoạn. Giai đoạn đầu cài package, build và chạy test. Giai đoạn cuối chạy Node bằng người dùng thường, chỉ mang theo runtime, migration và tài nguyên đã đóng gói. Volume giữ dữ liệu cá nhân qua các lần tạo lại container. Cổng ví dụ chỉ mở trên máy của bạn.
+
+```sh
+docker build -t web-atlas .
+docker run --rm --name web-atlas -p 127.0.0.1:3000:3000 -v web-atlas-data:/data web-atlas
+```
+
+HEALTHCHECK của container gọi /api/health?check=db. Khi kiểm tra phiên bản mới, chạy `npm run verify` để kiểm tra định dạng, build và test. Workflow trong .github/workflows/check.yml chạy cùng lệnh khi repository được dùng trên GitHub. Bản Sites dùng quy trình phát hành riêng của nền tảng.

@@ -236,7 +236,7 @@ Mở đường dẫn /chuong/1 đến /chuong/11 để thử trực tiếp. Các
 
 **Kịch bản.** Kiểm tra tiến trình · Kiểm tra kết nối SQL
 
-**Phạm vi.** Tài liệu vận hành đi kèm có lệnh kiểm tra, sao lưu SQLite, khôi phục và chạy phiên bản trước. Container, reverse proxy và cảnh báo được giải thích trong bài.
+**Phạm vi.** Tài liệu vận hành đi kèm có lệnh kiểm tra, sao lưu SQLite, khôi phục và chạy phiên bản trước. Dockerfile đóng gói máy chủ Node và có healthcheck. Reverse proxy và cảnh báo được giải thích trong bài.
 
 ### Chi tiết kiến thức
 

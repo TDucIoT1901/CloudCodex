@@ -4,7 +4,9 @@
 
 ## Chạy trên máy
 
-Dùng Node.js 22.13 trở lên cùng npm. Từ thư mục dự án, chạy lần lượt:
+Bản ZIP bàn giao đã có thư mục `dist/`. Giải nén, mở terminal trong thư mục `web-atlas` rồi chạy `node scripts/local.mjs` bằng Node.js 22.13 trở lên. Ứng dụng sử dụng các tài nguyên đi kèm và chạy được khi máy ngoại tuyến.
+
+Nếu lấy mã nguồn từ Git hoặc muốn sửa ứng dụng, dùng Node.js 22.13 trở lên cùng npm và chạy lần lượt các lệnh sau.
 
 ```sh
 npm ci
